@@ -623,7 +623,7 @@ tbody td:nth-child(2), tbody td:nth-child(3) { color: #475467; font-size: 11px; 
 }
 .pdf-sheet .official-header {
     width: 378px;
-    margin: 0 0 49px 291px;
+    margin: 0 0 72px 291px;
     padding: 0 0 6px;
     border-bottom: 2px solid #0b3d7a;
     text-align: center;
@@ -731,8 +731,8 @@ tbody td:nth-child(2), tbody td:nth-child(3) { color: #475467; font-size: 11px; 
    الطباعة — A4 عرضي على النموذج الرسمي BG2.PNG (للكمبيوتر)
    خريطة النموذج (من أعلى الصفحة):
      0 – 27 مم   : الشعار على اليسار
-     30 – 39 مم  : كتابة "Aseer Health Cluster" على اليمين
-     40 – 165 مم : المنطقة البيضاء (الجدول)
+     25 – 44 مم  : نص الترويسة الجديد على اليمين (تجمع عسير الصحي / القطاع الصحي ومستشفى سبت العلايه العام)
+     46 – 165 مم : المنطقة البيضاء (الجدول)
      165 مم فأكثر: موجات سفلية خفيفة (يمر فوقها الدليل والتوقيعات)
      196 – 205 مم: كتابة سفلية يمين (لا يغطيها شيء)
    ========================================================= */
@@ -782,7 +782,7 @@ tbody td:nth-child(2), tbody td:nth-child(3) { color: #475467; font-size: 11px; 
     /* الترويسة: عمود في وسط أعلى الصفحة بين الشعار والكتابة اليمنى */
     .official-header {
         width: 100mm;
-        margin: 0 0 13mm 77mm;         /* 13mm = المسافة قبل بداية الجدول (عدّلها عند الحاجة) */
+        margin: 0 0 19mm 77mm;         /* 19mm = المسافة قبل بداية الجدول (تتسع للترويسة الجديدة على اليمين) */
         padding: 0 0 1.5mm;
         border-bottom: 0.5mm solid #0b3d7a;
         text-align: center;
