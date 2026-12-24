@@ -1445,3 +1445,32 @@ function shareCSV() {
     URL.revokeObjectURL(url);
     alert('تم حفظ الملف باسم:\n' + filename);
 }
+
+
+// ==========================================
+// نشر الجدول لتطبيق ترصيد الإجازات (lab-leave)
+// يُحفظ في labScheduleExport ويُزامن مع السحابة، فيجلبه تطبيق الإجازات تلقائياً
+// ==========================================
+function publishScheduleExport() {
+    try {
+        const saved = JSON.parse(localStorage.getItem('labHistory') || '{}');
+        const months = {};
+        Object.keys(saved).sort().forEach(k => {
+            const [y, m] = k.split('-').map(Number);
+            const M = buildMatrix(y, m - 1);
+            months[k] = { rows: M.rows.map(r => [String(r.emp.name), String(r.emp.job), sectionFor(r.emp, y)].concat(r.codes.slice(M.startIdx))) };
+        });
+        if (!Object.keys(months).length) return;
+        const prev = JSON.parse(localStorage.getItem('labScheduleExport') || 'null');
+        if (prev && JSON.stringify(prev.months) === JSON.stringify(months)) return;
+        localStorage.setItem('labScheduleExport', JSON.stringify({ v: 1, updatedAt: Date.now(), months }));
+    } catch (e) { console.warn('publishScheduleExport:', e); }
+}
+let _publishTimer = null;
+function schedulePublish() { clearTimeout(_publishTimer); _publishTimer = setTimeout(publishScheduleExport, 800); }
+['saveHistory', 'generateSchedule', 'saveEmployees', 'saveSections', 'saveOrder', 'saveRamadanDates', 'deleteRamadan', 'clearDayEdits'].forEach(n => {
+    const f = window[n];
+    if (typeof f !== 'function') return;
+    window[n] = function () { const r = f.apply(this, arguments); schedulePublish(); return r; };
+});
+document.addEventListener('DOMContentLoaded', () => setTimeout(publishScheduleExport, 1500));
