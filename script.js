@@ -1461,9 +1461,12 @@ function publishScheduleExport() {
             months[k] = { rows: M.rows.map(r => [String(r.emp.name), String(r.emp.job), sectionFor(r.emp, y)].concat(r.codes.slice(M.startIdx))) };
         });
         if (!Object.keys(months).length) return;
+        // نوع المناوبات لكل موظف (admin = صباحي ثابت، tech: all / weekend / none)
+        const staff = {};
+        employees.forEach(e => { if (e.job) staff[String(e.job)] = { role: e.role || '', duty: e.role === 'tech' ? (e.dutyMode || 'all') : 'none' }; });
         const prev = JSON.parse(localStorage.getItem('labScheduleExport') || 'null');
-        if (prev && JSON.stringify(prev.months) === JSON.stringify(months)) return;
-        localStorage.setItem('labScheduleExport', JSON.stringify({ v: 1, updatedAt: Date.now(), months }));
+        if (prev && JSON.stringify(prev.months) === JSON.stringify(months) && JSON.stringify(prev.staff || {}) === JSON.stringify(staff)) return;
+        localStorage.setItem('labScheduleExport', JSON.stringify({ v: 2, updatedAt: Date.now(), months, staff }));
     } catch (e) { console.warn('publishScheduleExport:', e); }
 }
 let _publishTimer = null;
