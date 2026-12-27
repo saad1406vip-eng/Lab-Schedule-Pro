@@ -147,7 +147,7 @@ const MAX_RUN = 5;              // أقصى أيام عمل متتالية
 const FIRST_VALIDATED_IDX = 2026 * 12 + 10;   // نوفمبر 2026 (أكتوبر معتمد مسبقاً)
 const WEEKEND_COUNT_FROM_IDX = 2026 * 12 + 9;  // عدّاد الويكند في التقرير (للاطلاع فقط)
 const SHIFT_TIME = {            // [بداية, نهاية] بالساعات (النهاية بعد 24 = اليوم التالي)
-    M: [7.5, 16], E: [15.5, 23.5], N: [23.5, 31.5],
+    M: [7.5, 16.5], E: [15.5, 24.5], N: [23.5, 32.5],   // تعميم الصحة القابضة: 9 ساعات
     R1: [10, 16], R2: [16, 22], R3: [22, 28], R4: [4, 10]
 };
 const SEL_IDS = ['lightTech1Select', 'lightTech2Select', 'nightTech1Select', 'nightTech2Select', 'weekendMorning1Select', 'weekendMorning2Select'];
@@ -837,7 +837,7 @@ function buildMatrix(year, month, ignoreChoices) {
                     code = (dow === 5 || dow === 6) ? 'O' : 'R2';
                 }
             }
-            // أول يوم رمضان: ليلي الأمس ينتهي 7:30 فيتداخل مع R4 (4 فجراً)
+            // أول يوم رمضان: ليلي الأمس ينتهي 8:30 فيتداخل مع R4 (4 فجراً)
             if (special && i > 0 && code === 'R4' && r.codes[i - 1] === 'N' && !isSpecialDay(days[i - 1])) {
                 code = 'O';
                 tail.add(i);
@@ -1171,7 +1171,7 @@ function runValidation(M, year, month) {
         });
     });
 
-    if (M.tail.size) warns.push('أول يوم رمضان: شفت R4 يغطيه ليلي الأمس (يمتد حتى 10:00) لأن شفته ينتهي 7:30');
+    if (M.tail.size) warns.push('أول يوم رمضان: شفت R4 يغطيه ليلي الأمس (يمتد حتى 10:00) لأن شفته ينتهي 8:30');
 
     // تبديل القروبات يوم 1: من يحتاج راحة شفهية بين آخر يوم في الشهر السابق وأول يوم هنا
     {
@@ -1382,9 +1382,9 @@ function exportToExcel() {
     const wb = XLSX.utils.table_to_book(table, { sheet: "Schedule" });
     const legendData = [
         ["Shift Codes:"],
-        ["M (Morning):", "07:30 - 16:00"],
-        ["E (Evening):", "15:30 - 23:30"],
-        ["N (Night):", "23:30 - 07:30"],
+        ["M (Morning):", "07:30 - 16:30 (9h)"],
+        ["E (Evening):", "15:30 - 00:30 (9h)"],
+        ["N (Night):", "23:30 - 08:30 (9h)"],
         ["O (Off):", "Rest Day"],
         [],
         ["Ramadan Codes:"],
